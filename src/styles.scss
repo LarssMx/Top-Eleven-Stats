@@ -1,1 +1,52 @@
 /* You can add global styles to this file, and also import other style files */
+.te-altura-completa {
+    height: 100vh;
+}
+
+.te-bg-blue {
+    background-color: rgb(59, 56, 248);
+}
+
+.te-estilo-input {
+    border-top: 0px;
+    border-left: 0px;
+    border-right: 0px;
+    border-bottom: 2px solid rgb(90, 90, 90);
+    // border-bottom-right-radius: 3px;
+    // border-bottom-left-radius: 3px;
+}
+
+.te-estilo-input:focus {
+    outline: none;
+    border-top: 0px;
+    border-left: 0px;
+    border-right: 0px;
+    border-bottom: 2px solid rgb(90, 90, 90);
+}
+
+@font-face {
+    font-family: 'FontNunito';
+    src: url('assets/fonts/NunitoSans-Italic-VariableFont_YTLC\,opsz\,wdth\,wght.ttf') format('ttf');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: 'FontNunito', sans-serif;
+}
+
+h1, h2, h3, span, p, label {
+    font-family: 'FontNunito', sans-serif;
+}
+
+::placeholder {
+    font-family: 'FontNunito', sans-serif;
+}
+
+.btn {
+    border-radius: 20px !important;
+}
+
+.cursor-pointer {
+    cursor: pointer;;
+}

@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "Proyecto-Top-Eleven": {
+    "proyecto-top-eleven": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -26,10 +26,7 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
+              "src/assets"
             ],
             "styles": [
               "src/styles.scss",
@@ -74,10 +71,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Proyecto-Top-Eleven:build:production"
+              "buildTarget": "proyecto-top-eleven:build:production"
             },
             "development": {
-              "buildTarget": "Proyecto-Top-Eleven:build:development"
+              "buildTarget": "proyecto-top-eleven:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -95,10 +92,7 @@
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
+              "src/assets"
             ],
             "styles": [
               "src/styles.scss",

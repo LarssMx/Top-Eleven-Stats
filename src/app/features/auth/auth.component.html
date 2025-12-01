@@ -1,0 +1,98 @@
+<div class="te-altura-completa d-flex flex-row">
+    <div class="bg-white w-75 d-flex flex-column justify-content-center align-items-center div-ball-futbol">
+        <div class="mb-3" *ngIf="forms.login">
+            <h1>
+                <b>Inicia Sesión</b>
+            </h1>
+        </div>
+        <div class="d-flex flex-column relative w-50" *ngIf="forms.login">
+            <div class="d-flex flex-column">
+                <div class="mb-3">
+                    <form [formGroup]="loginForm" class="d-flex flex-column gap-3">
+                        <input id="emailAuth" 
+                            placeholder="Email" 
+                            type="text" 
+                            formControlName="email" 
+                            class="te-estilo-input">
+                        <input id="passwordAuth" 
+                            placeholder="Password"
+                            type="password" 
+                            formControlName="password" 
+                            class="te-estilo-input">
+                    </form>
+                </div>
+                <div class="d-flex flex-row gap-2 justify-content-center">
+                    <button class="btn btn-success"
+                        [disabled]="loginForm.valid"
+                        (click)="loginUser()">
+                        <span class="fw-bold">Iniciar Sesion</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="forms.register">
+            <!-- SLIDESHOW -->
+            <!-- <c-carousel (itemChange)="onItemChange($event)" [interval]="2000" transition="slide">
+                <c-carousel-inner>
+                  <c-carousel-item *ngFor="let slide of slides">
+                    <img
+                      [src]="slide.src"
+                      class="d-block"
+                      loading="lazy"
+                    />
+                  </c-carousel-item>
+                </c-carousel-inner>
+                <c-carousel-control [routerLink] caption="Previous" direction="prev"></c-carousel-control>
+                <c-carousel-control [routerLink] caption="Next" direction="next"></c-carousel-control>
+              </c-carousel> -->
+              <div class="d-flex justify-content-center align-items-center">
+                <img src="../../../assets/imagenes/logo-principal.png" class="principal-brand-image" alt="" srcset="">
+              </div>
+        </div>
+    </div>
+    <div class="te-bg-blue w-25 d-flex flex-column justify-content-center align-items-center">
+        <div class="d-flex flex-column">
+            <div class="mb-3 text-center">
+                <h1 class="text-white">¿Eres nuevo?</h1>
+                <h1 class="text-white">Registrate aqui</h1>
+            </div>
+            <div class="mb-3 w-100 p-3 bg-white rounded-4" *ngIf="forms.register">
+                <form [formGroup]="registerForm" class="d-flex flex-column gap-3">
+                    <input id="nombreRegister" 
+                        placeholder="Nombre Completo" 
+                        type="text" 
+                        formControlName="full_name" 
+                        class="te-estilo-input bg-transparent p-0">
+                    <input id="emailRegister" 
+                        placeholder="Email" 
+                        type="text" 
+                        formControlName="email" 
+                        class="te-estilo-input bg-transparent p-0">
+                    <input id="passwordRegister" 
+                        placeholder="Password" 
+                        type="password" 
+                        formControlName="password" 
+                        class="te-estilo-input bg-transparent p-0">
+                </form>
+            </div>
+            <div class="d-flex flex-row gap-2 justify-content-center mb-3">
+                <button class="btn btn-warning"
+                    *ngIf="forms.login"
+                    (click)="isRegister()">
+                    <span class="fw-bold">Registrarse</span>
+                </button>
+                <button class="btn btn-warning"
+                    *ngIf="forms.register"
+                    [disabled]="registerForm.valid === false"
+                    (click)="createUser()">
+                    <span class="fw-bold">Crear Usuario</span>
+                </button>
+            </div>
+            <div class="d-flex flex-row gap-2 justify-content-center">
+                <span class="text-black">Ya tengo una cuenta 
+                    <u class="text-white cursor-pointer" (click)="isLogin()">Iniciar sesión.</u>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>

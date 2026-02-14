@@ -4,6 +4,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { RouterLink } from '@angular/router';
 import { CarouselComponent, CarouselInnerComponent, CarouselItemComponent, ThemeDirective, CarouselControlComponent} from '@coreui/angular';
 import { AuthService } from '../../core/services/auth.service';
+import { LoginUserFormComponent } from './components/login-user-form/login-user-form.component';
+import { RegisterUserComponentComponent } from './components/register-user-component/register-user-component.component';
 
 @Component({
   selector: 'app-auth',
@@ -16,16 +18,14 @@ import { AuthService } from '../../core/services/auth.service';
             // CarouselInnerComponent, 
             // CarouselItemComponent,
             // CarouselControlComponent,
-            // RouterLink
+            // RouterLink,
+            LoginUserFormComponent,
+            RegisterUserComponentComponent
           ],
   templateUrl: './auth.component.html',
   styleUrl: './auth.component.scss'
 })
 export class AuthComponent {
-
-  loginForm: FormGroup;
-  registerForm: FormGroup;
-
   /**
    * SE UTILIZA UN OBJETO PARA MANEJAR LA VISIBILIDAD DE LOS FORMULARIOS
    * YA QUE AL PARECER SI USAMOS UNA VARIABLE BOOLEANA, EL CAROUSEL
@@ -41,18 +41,7 @@ export class AuthComponent {
 
   slides: any[] = new Array(4).fill({ id: -1, src: '', title: '', subtitle: '' });
 
-  constructor(private fb: FormBuilder, private _authS: AuthService){
-    this.loginForm = this.fb.group({
-      email: ["", [Validators.required, Validators.email, Validators.minLength(6)]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
-    });
-
-    this.registerForm = this.fb.group({
-      full_name: ["", [Validators.required, Validators.minLength(6)]],
-      email: ["", [Validators.required, Validators.email, Validators.minLength(6)]],
-      password: ["", [Validators.required, Validators.minLength(6)]]
-    })
-  }
+  constructor(private fb: FormBuilder){ }
 
   ngOnInit() {
     this.slides[0] = {
@@ -77,17 +66,6 @@ export class AuthComponent {
   public isRegister() {
     this.forms.login = false;
     this.forms.register = true;
-  }
-
-  public createUser() {
-    this._authS.authUser(this.registerForm.value).subscribe((res: any) => {
-      console.log(res);
-    })
-    
-  }
-
-  public loginUser() {
-    console.log(this.loginForm.value);
   }
 
   onItemChange($event: any): void {

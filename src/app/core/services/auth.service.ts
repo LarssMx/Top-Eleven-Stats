@@ -8,7 +8,21 @@ import { AuthApiService } from '../../services/auth-api.service';
 export class AuthService {
   constructor(private _authApiS: AuthApiService) {}
 
-  authUser(user: AuthUser) {
-    return this._authApiS.postAuthUser(user);
+  public authUser(user: AuthUser) {
+    return new Promise<any>((resolve, reject) => {
+      this._authApiS.postAuthUser(user).subscribe({
+        next: data => resolve(data),
+        error: error => reject(error)
+      })
+    }) 
+  }
+
+  public loginUser(user: AuthUser) {
+    return new Promise<any>((resolve, reject) => {
+      this._authApiS.postLoginUser(user).subscribe({
+        next: data => resolve(data),
+        error: error => reject(error)
+      })
+    }) 
   }
 }

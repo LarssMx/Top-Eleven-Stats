@@ -1,0 +1,23 @@
+<form [formGroup]="registerForm" class="d-flex flex-column gap-3">
+  <app-input-text 
+    [label]="'Nombre Completo'" 
+    formControlName="full_name" 
+    ngDefaultControl>
+  </app-input-text>
+  <app-input-text 
+    [label]="'Email'" 
+    formControlName="email" 
+    ngDefaultControl>
+  </app-input-text>
+  <app-input-text 
+    [label]="'Contraseña'" 
+    formControlName="password" 
+    ngDefaultControl>
+  </app-input-text>
+</form>
+
+<button class="btn btn-warning"
+    [disabled]="registerForm.valid === false"
+    (click)="createUser()">
+    <span class="fw-bold">Crear Usuario</span>
+</button>

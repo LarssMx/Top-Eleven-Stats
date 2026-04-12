@@ -4,7 +4,7 @@
 }
 
 .te-bg-blue {
-    background-color: rgb(59, 56, 248);
+    background-color: rgb(59, 56, 248) !important;
 }
 
 .te-estilo-input {
@@ -22,6 +22,10 @@
     border-left: 0px;
     border-right: 0px;
     border-bottom: 2px solid rgb(90, 90, 90);
+}
+
+.te-blue-text {
+    color: rgb(59, 56, 248) !important;
 }
 
 @font-face {
@@ -63,7 +67,7 @@ h1, h2, h3, span, p, label {
   display: block;
   width: 100%;
   border: none;
-  border-bottom: 1px solid #515151;
+  border-bottom: 1px solid rgb(59, 56, 248);
   background: transparent;
 }
 
@@ -91,7 +95,7 @@ h1, h2, h3, span, p, label {
 .wave-group .input:valid ~ label .label-char {
   transform: translateY(-20px);
   font-size: 14px;
-  color: #000000;
+  color: rgb(59, 56, 248);
   font-weight: bold;
 }
 
@@ -107,7 +111,7 @@ h1, h2, h3, span, p, label {
   width: 0;
   bottom: 1px;
   position: absolute;
-  background: #000000;
+  background: rgb(59, 56, 248);
   transition: 0.2s ease all;
   -moz-transition: 0.2s ease all;
   -webkit-transition: 0.2s ease all;

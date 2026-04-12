@@ -1,54 +1,7 @@
-<div class="te-altura-completa d-flex flex-row">
-    <div class="bg-white w-75 d-flex flex-column justify-content-center align-items-center div-ball-futbol">
-        <div class="mb-3" *ngIf="forms.login">
-            <h1>
-                <b>Inicia Sesión</b>
-            </h1>
-        </div>
-        <div class="d-flex flex-column relative w-50" *ngIf="forms.login">
-            <app-login-user-form></app-login-user-form>
-        </div>
-        <div *ngIf="forms.register">
-            <!-- SLIDESHOW -->
-            <!-- <c-carousel (itemChange)="onItemChange($event)" [interval]="2000" transition="slide">
-                <c-carousel-inner>
-                  <c-carousel-item *ngFor="let slide of slides">
-                    <img
-                      [src]="slide.src"
-                      class="d-block"
-                      loading="lazy"
-                    />
-                  </c-carousel-item>
-                </c-carousel-inner>
-                <c-carousel-control [routerLink] caption="Previous" direction="prev"></c-carousel-control>
-                <c-carousel-control [routerLink] caption="Next" direction="next"></c-carousel-control>
-              </c-carousel> -->
-              <div class="d-flex justify-content-center align-items-center">
-                <img src="../../../assets/imagenes/logo-principal.png" class="principal-brand-image" alt="" srcset="">
-              </div>
-        </div>
-    </div>
-    <div class="te-bg-blue w-25 d-flex flex-column justify-content-center align-items-center">
-        <div class="d-flex flex-column">
-            <div class="mb-3 text-center">
-                <h1 class="text-white">¿Eres nuevo?</h1>
-                <h1 class="text-white">Registrate aqui</h1>
-            </div>
-            <div class="mb-3 w-100 p-3 bg-white rounded-4" *ngIf="forms.register">
-                <app-register-user-component></app-register-user-component>
-            </div>
-            <div class="d-flex flex-row gap-2 justify-content-center mb-3">
-                <button class="btn btn-warning"
-                    *ngIf="forms.login"
-                    (click)="isRegister()">
-                    <span class="fw-bold">Registrarse</span>
-                </button>
-            </div>
-            <div class="d-flex flex-row gap-2 justify-content-center">
-                <span class="text-black">Ya tengo una cuenta 
-                    <u class="text-white cursor-pointer" (click)="isLogin()">Iniciar sesión.</u>
-                </span>
-            </div>
-        </div>
+<div class="te-auth-container d-flex flex-row justify-content-center align-items-center">
+    <div class="bg-white w-100 h-100 d-flex flex-column justify-content-center align-items-center"></div>
+    <div class="te-bg-blue w-100 h-100 d-flex flex-column justify-content-center align-items-center"></div>
+    <div class="position-absolute">
+        <app-auth-container></app-auth-container>
     </div>
 </div>

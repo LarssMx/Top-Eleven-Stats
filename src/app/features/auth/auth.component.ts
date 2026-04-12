@@ -1,11 +1,10 @@
 import { CommonModule, NgFor } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { CarouselComponent, CarouselInnerComponent, CarouselItemComponent, ThemeDirective, CarouselControlComponent} from '@coreui/angular';
-import { AuthService } from '../../core/services/auth.service';
 import { LoginUserFormComponent } from './components/login-user-form/login-user-form.component';
-import { RegisterUserComponentComponent } from './components/register-user-component/register-user-component.component';
+import { RegisterUserFormComponent } from './components/register-user-form/register-user-form.component';
+import { AuthContainerComponent } from './components/auth-container/auth-container.component';
 
 @Component({
   selector: 'app-auth',
@@ -19,8 +18,7 @@ import { RegisterUserComponentComponent } from './components/register-user-compo
             // CarouselItemComponent,
             // CarouselControlComponent,
             // RouterLink,
-            LoginUserFormComponent,
-            RegisterUserComponentComponent
+            AuthContainerComponent
           ],
   templateUrl: './auth.component.html',
   styleUrl: './auth.component.scss'

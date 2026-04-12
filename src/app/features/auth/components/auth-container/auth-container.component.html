@@ -1,0 +1,21 @@
+<div class="te-auth-container">
+  <div class="w-100 d-flex justify-content-center">
+    <img src="./../../../../../assets/imagenes/logo-principal.png" alt="">
+  </div>
+  <div class="te-forms-container">
+    <div *ngIf="isLoginForm === true">
+      <app-login-user-form></app-login-user-form>
+    </div>
+    <div *ngIf="isLoginForm === false">
+      <app-register-user-form></app-register-user-form>
+    </div>
+  </div>
+  <div class="te-sub-info-container gap-2">
+      <span class="text-black" *ngIf="isLoginForm === false">Ya tengo una cuenta 
+          <u class="te-blue-text cursor-pointer fw-bold" (click)="toggleForm()">Iniciar sesión.</u>
+      </span>
+      <span class="text-black" *ngIf="isLoginForm === true">No tengo una cuenta
+          <u class="te-blue-text cursor-pointer fw-bold" (click)="toggleForm()">Registrarme.</u>
+      </span>
+  </div>
+</div>

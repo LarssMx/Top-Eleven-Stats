@@ -1,0 +1,37 @@
+.te-auth-container {
+    background-color: #ffffff;
+    border-radius: 20px;
+    height: 450px;
+    width: 350px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+
+    // Display
+    display: flex;
+    flex-direction: column;
+
+    // Image
+    background-image: url('/assets/imagenes/balon.webp');
+    background-repeat: no-repeat;
+    background-position-x: -30px;
+    background-position-y: -30px;
+    background-size: 100px;
+
+    img {
+        margin-top: 2rem;
+        width: 60%;
+    }
+
+    .te-forms-container {
+        padding: 30px 30px;
+        height: 280px;
+    }
+
+    .te-sub-info-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        span  {
+            font-size: 12px;
+        }
+    }
+}

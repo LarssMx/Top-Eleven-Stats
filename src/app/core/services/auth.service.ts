@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { AuthUser } from '../../models/auth-user';
-import { AuthApiService } from '../../services/auth-api.service';
+import { AuthApiResponse, AuthApiService } from '../../services/auth-api.service';
 
 @Injectable({
   providedIn: 'root',
@@ -8,21 +9,11 @@ import { AuthApiService } from '../../services/auth-api.service';
 export class AuthService {
   constructor(private _authApiS: AuthApiService) {}
 
-  public authUser(user: AuthUser) {
-    return new Promise<any>((resolve, reject) => {
-      this._authApiS.postAuthUser(user).subscribe({
-        next: data => resolve(data),
-        error: error => reject(error)
-      })
-    }) 
+  public authUser(user: AuthUser): Observable<AuthApiResponse> {
+    return this._authApiS.postAuthUser(user);
   }
 
-  public loginUser(user: AuthUser) {
-    return new Promise<any>((resolve, reject) => {
-      this._authApiS.postLoginUser(user).subscribe({
-        next: data => resolve(data),
-        error: error => reject(error)
-      })
-    }) 
+  public loginUser(user: AuthUser): Observable<AuthApiResponse> {
+    return this._authApiS.postLoginUser(user);
   }
 }

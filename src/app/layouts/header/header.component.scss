@@ -1,0 +1,39 @@
+.te-navbar-container {
+    background-color: #2f2e2e;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    padding: 30px 0px 83px 0px;
+    width: 269px;
+    height: 100vh;
+    .te-options {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+        span {
+            font-size: 18px;
+            color: #ffffff;
+            transition: font-size 0.3s ease;
+        }
+        span:hover {
+            font-size: 21px;
+            color: #ffffff;
+            font-weight: bold;
+            transition: font-size 0.3s ease;
+        }
+        .te-active {
+            font-size: 21px;
+            color: #ffffff;
+            font-weight: bold;
+            transition: font-size 0.3s ease;
+        }
+    }
+}
+
+img {
+        width: 60%;
+    }

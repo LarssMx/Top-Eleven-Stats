@@ -1,60 +1,85 @@
 /* You can add global styles to this file, and also import other style files */
 .te-altura-completa {
-    height: 100vh;
+  height: 100vh;
 }
 
 .te-bg-blue {
-    background-color: rgb(59, 56, 248) !important;
+  background-color: rgb(59, 56, 248) !important;
+}
+
+.te-bg-dark-gray {
+  background-color: #2F2E2E !important;
+}
+
+.te-border-dark-gray {
+  border: 1px solid #2F2E2E !important;
 }
 
 .te-estilo-input {
-    border-top: 0px;
-    border-left: 0px;
-    border-right: 0px;
-    border-bottom: 2px solid rgb(90, 90, 90);
-    // border-bottom-right-radius: 3px;
-    // border-bottom-left-radius: 3px;
+  border-top: 0px;
+  border-left: 0px;
+  border-right: 0px;
+  border-bottom: 2px solid rgb(90, 90, 90);
+  // border-bottom-right-radius: 3px;
+  // border-bottom-left-radius: 3px;
 }
 
 .te-estilo-input:focus {
-    outline: none;
-    border-top: 0px;
-    border-left: 0px;
-    border-right: 0px;
-    border-bottom: 2px solid rgb(90, 90, 90);
+  outline: none;
+  border-top: 0px;
+  border-left: 0px;
+  border-right: 0px;
+  border-bottom: 2px solid rgb(90, 90, 90);
 }
 
 .te-blue-text {
-    color: rgb(59, 56, 248) !important;
+  color: rgb(59, 56, 248) !important;
+}
+
+.te-dark-gray-text {
+  color: #2F2E2E !important;
 }
 
 @font-face {
-    font-family: 'FontNunito';
-    src: url('assets/fonts/NunitoSans-Italic-VariableFont_YTLC\,opsz\,wdth\,wght.ttf') format('ttf');
-    font-weight: normal;
-    font-style: normal;
+  font-family: "Montserrat";
+  // src: url('assets/fonts/NunitoSans-Italic-VariableFont_YTLC\,opsz\,wdth\,wght.ttf') format('ttf');
+  src: url("/assets/fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
 }
 
 body {
-    font-family: 'FontNunito', sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
-h1, h2, h3, span, p, label {
-    font-family: 'FontNunito', sans-serif;
+h1,
+h2,
+h3,
+span,
+p,
+label,
+td,
+th {
+  font-family: "Montserrat", sans-serif;
 }
 
 ::placeholder {
-    font-family: 'FontNunito', sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 .btn {
-    border-radius: 20px !important;
+  border-radius: 20px !important;
 }
 
 .cursor-pointer {
-    cursor: pointer;
+  cursor: pointer;
 }
 
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
 
 // INPUT
 .wave-group {
@@ -67,7 +92,7 @@ h1, h2, h3, span, p, label {
   display: block;
   width: 100%;
   border: none;
-  border-bottom: 1px solid rgb(59, 56, 248);
+  border-bottom: 1px solid #2F2E2E;
   background: transparent;
 }
 
@@ -88,14 +113,14 @@ h1, h2, h3, span, p, label {
 
 .wave-group .label-char {
   transition: 0.2s ease all;
-  transition-delay: calc(var(--index) * .05s);
+  transition-delay: calc(var(--index) * 0.05s);
 }
 
 .wave-group .input:focus ~ label .label-char,
 .wave-group .input:valid ~ label .label-char {
   transform: translateY(-20px);
   font-size: 14px;
-  color: rgb(59, 56, 248);
+  color: #2F2E2E;
   font-weight: bold;
 }
 
@@ -105,13 +130,14 @@ h1, h2, h3, span, p, label {
   width: 100%;
 }
 
-.wave-group .bar:before,.wave-group .bar:after {
-  content: '';
+.wave-group .bar:before,
+.wave-group .bar:after {
+  content: "";
   height: 2px;
   width: 0;
   bottom: 1px;
   position: absolute;
-  background: rgb(59, 56, 248);
+  background: #2F2E2E;
   transition: 0.2s ease all;
   -moz-transition: 0.2s ease all;
   -webkit-transition: 0.2s ease all;

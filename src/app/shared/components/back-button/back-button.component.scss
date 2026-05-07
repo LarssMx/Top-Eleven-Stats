@@ -1,0 +1,92 @@
+// Variables
+$transition-duration: 0.3s;
+$button-size: 45px;
+$button-hover-width: 125px;
+$button-radius-default: 50%;
+$button-radius-hover: 30px;
+$background-light: #f4f4f4;
+$text-color: rgb(0, 0, 0);
+$shadow-color: rgba(0, 0, 0, 0.25);
+$icon-size: 17px;
+$icon-container-width-hover: 30%;
+$text-container-width-hover: 70%;
+$active-translate: 2px;
+
+// Mixins
+@mixin flex-center($justify: center) {
+  display: flex;
+  align-items: center;
+  justify-content: $justify;
+}
+
+@mixin transition($duration: $transition-duration) {
+  transition-duration: $duration;
+}
+
+// Button Container
+.te-btn-container {
+  @include flex-center(flex-start);
+  width: $button-size;
+  height: $button-size;
+  border: none;
+  border-radius: $button-radius-default;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 4px 4px 4px 0px $shadow-color;
+  background: $background-light;
+  @include transition();
+
+  // Icon Container
+  .te-icon-container {
+    width: 100%;
+    @include flex-center();
+    @include transition();
+
+    // Icon SVG
+    svg {
+      width: $icon-size;
+
+      path {
+        fill: $text-color;
+      }
+    }
+  }
+
+  // Text Container
+  .te-text-back {
+    position: absolute;
+    right: 0;
+    width: 0;
+    opacity: 0;
+    color: $text-color;
+    font-size: 1.2em;
+    font-weight: 600;
+    @include transition();
+    padding-right: 10px;
+  }
+
+  // Hover Effects
+  &:hover {
+    width: $button-hover-width;
+    border-radius: $button-radius-hover;
+    @include transition();
+
+    .te-icon-container {
+      width: $icon-container-width-hover;
+      @include transition();
+      padding-left: 20px;
+    }
+
+    .te-text-back {
+      opacity: 1;
+      width: $text-container-width-hover;
+      @include transition();
+    }
+  }
+
+  // Active Effect
+  &:active {
+    transform: translate($active-translate, $active-translate);
+  }
+}

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AuthUser } from '../../models/auth-user';
+import { AuthUser } from '../../features/auth/interfaces/auth-user';
 import { AuthApiResponse, AuthApiService } from '../../services/auth-api.service';
 
 @Injectable({

@@ -1,0 +1,27 @@
+.te-players-container {
+    padding: 20px 20px;
+    background-color: #ffff;
+    border-radius: 30px;
+    width: 100%;
+    height: 100%;
+    gap: 20px;
+    display: flex;
+    flex-direction: column;
+    .te-principal-boxes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        height: 100%;
+        
+        // Hacer que el último app-top-es-card-text ocupe las columnas 2 y 3
+        app-top-es-card-text:last-child {
+            grid-column: 2 / 4;
+        }
+    }
+    .te-secondary-boxes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        height: 100%;
+    }
+}

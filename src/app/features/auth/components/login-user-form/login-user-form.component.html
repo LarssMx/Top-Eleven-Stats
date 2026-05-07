@@ -5,14 +5,14 @@
         [label]="'Email'" 
         formControlName="email" >
       </app-input-text>
-      <app-input-text 
+      <app-input-password 
         [label]="'Password'" 
         formControlName="password">
-      </app-input-text>
+      </app-input-password>
     </form>
   </div>
   <div class="d-flex flex-row gap-2 justify-content-center">
-    <button class="btn btn-primary te-bg-blue text-white" (click)="loginUser()">
+    <button class="btn btn-primary te-bg-dark-gray te-border-dark-gray text-white" (click)="loginUser()">
       <span class="fw-bold">Iniciar Sesión</span>
     </button>
   </div>

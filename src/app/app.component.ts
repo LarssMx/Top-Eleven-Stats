@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ViewContainerRef, AfterViewInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { LoadingService } from './core/services/loading.service';
 
 @Component({
   selector: 'app-root',
@@ -8,9 +9,16 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit {
   title = 'Proyecto-Top-Eleven';
 
-  // Inyectamos el servicio Firestore con 'inject' en lugar de 'constructor'
-  constructor() { }
+  constructor(
+    private loadingService: LoadingService,
+    private viewContainerRef: ViewContainerRef
+  ) {}
+
+  ngAfterViewInit(): void {
+    // Proporcionar el ViewContainerRef al servicio de loading
+    this.loadingService.setViewContainerRef(this.viewContainerRef);
+  }
 }

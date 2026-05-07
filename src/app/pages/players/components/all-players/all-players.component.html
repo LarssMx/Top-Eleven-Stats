@@ -1,0 +1,12 @@
+<div class="mb-5">
+  <app-back-button (click)="goBack()"></app-back-button>
+</div>
+<div>
+  <app-top-es-table 
+    [columns]="columns"
+    [rows]="rows"
+    [config]="tableConfig"
+    (rowsSelected)="onRowsSelected($event)"
+    (pageChanged)="onPageChanged($event)">
+  </app-top-es-table>
+</div>

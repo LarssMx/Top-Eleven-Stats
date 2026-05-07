@@ -1,1 +1,16 @@
-<p>header works!</p>
+<div class="te-navbar-container">
+    <div>
+        <img src="../../../assets/imagenes/logo-white.png"  alt="">
+    </div>
+    <div class="te-options" >
+        <span 
+            *ngFor="let option of OPTIONS" 
+            [class.te-active]="option.active" 
+            (click)="option.fn()">
+            {{ option.name }}
+        </span>
+    </div>
+    <div class="te-options" (click)="logout()">
+        <span>Logout</span>
+    </div>
+</div>

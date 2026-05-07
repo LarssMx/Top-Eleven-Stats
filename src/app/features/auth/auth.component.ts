@@ -1,7 +1,6 @@
 import { CommonModule, NgFor } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { CarouselComponent, CarouselInnerComponent, CarouselItemComponent, ThemeDirective, CarouselControlComponent} from '@coreui/angular';
 import { LoginUserFormComponent } from './components/login-user-form/login-user-form.component';
 import { RegisterUserFormComponent } from './components/register-user-form/register-user-form.component';
 import { AuthContainerComponent } from './components/auth-container/auth-container.component';
@@ -12,11 +11,6 @@ import { AuthContainerComponent } from './components/auth-container/auth-contain
   imports: [ReactiveFormsModule, 
             CommonModule, 
             // NgFor, 
-            // ThemeDirective, 
-            // CarouselComponent, 
-            // CarouselInnerComponent, 
-            // CarouselItemComponent,
-            // CarouselControlComponent,
             // RouterLink,
             AuthContainerComponent
           ],

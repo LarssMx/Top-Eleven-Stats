@@ -1,5 +1,6 @@
 <div class="te-card" (click)="triggerFunction.emit()">
-  <div class="te-card-text">
-    <span>{{title}}</span>
+  <div class="te-card-text" *ngFor="let title of titles">
+    <span>{{title.title}}</span>
+    <span>{{title.value}}</span>
   </div>
 </div>

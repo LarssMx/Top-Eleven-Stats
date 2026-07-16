@@ -9,6 +9,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 })
 export class TopEsCardImageComponent implements OnInit {
   @Input() title: string = '';
+  @Input() urlImg: string = '';
   @Output() triggerFunction: EventEmitter<void> = new EventEmitter<void>();
 
   constructor() {}

@@ -1,5 +1,8 @@
 <div class="te-card" (click)="triggerFunction.emit()">
   <div class="te-card-img">
-    <img src="../../../../assets/imagenes/Chivas.png" alt="Card Image">
+    <img [src]="urlImg" alt="Card Image">
+  </div>
+  <div class="te-card-title">
+    <span>{{title}}</span>
   </div>
 </div>
